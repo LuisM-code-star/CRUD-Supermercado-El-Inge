@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermercado El Inge</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <h1>Supermercado "El Inge"</h1>
+        <nav class="cloud-links">
+            <a href="https://vercel.com" target="_blank">Vercel</a>
+            <a href="https://railway.com/" target="_blank">Railway</a>
+            <a href="https://tiiny.host/" target="_blank">Tiiny.host</a>
+            <a href="https://aws.amazon.com/es/free/" target="_blank">AWS</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="controls">
+            <form action="/" method="GET" class="search-form">
+                <input type="text" name="busca" placeholder="Buscar producto...">
+                <select name="filtro">
+                    <option value="todos">Todos</option>
+                    <option value="id">ID</option>
+                    <option value="nombre">Nombre</option>
+                    <option value="tipo">Tipo</option>
+                    <option value="precio">Precio</option>
+                </select>
+                <button type="submit" class="btn-search">🔍 Buscar</button>
+            </form>
+            <a href="/nuevo" class="btn btn-add">➕ Agregar Producto</a>
+        </section>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% productos.forEach(p => { %>
+                    <tr>
+                        <td><%= p.id %></td>
+                        <td><%= p.nombre %></td>
+                        <td><span class="badge"><%= p.tipo %></span></td>
+                        <td>$<%= p.precio %></td>
+                        <td><%= p.stock %></td>
+                        <td class="actions">
+                            <a href="/editar/<%= p.id %>" class="btn btn-edit">Editar</a>
+                            <a href="/eliminar/<%= p.id %>" class="btn btn-delete" onclick="return confirm('¿Estás seguro de eliminar este producto?')">Borrar</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

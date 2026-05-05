@@ -1,0 +1,29 @@
+:root {
+    --primary: #28a745; --secondary: #007bff; --danger: #dc3545; --dark: #343a40;
+}
+body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: #f8f9fa; }
+header { background: var(--dark); color: white; padding: 1rem; text-align: center; }
+.cloud-links a { color: #ffc107; margin: 0 10px; text-decoration: none; font-size: 0.9rem; }
+
+.container { padding: 20px; max-width: 1200px; margin: auto; }
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+
+/* Tabla Responsiva */
+.table-responsive { overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+table { width: 100%; border-collapse: collapse; min-width: 600px; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #f1f1f1; }
+
+/* Botones */
+.btn { padding: 8px 12px; border-radius: 5px; color: white; text-decoration: none; font-size: 0.85rem; transition: 0.3s; }
+.btn-add { background: var(--primary); font-weight: bold; }
+.btn-edit { background: var(--secondary); }
+.btn-delete { background: var(--danger); }
+.btn:hover { opacity: 0.8; }
+
+.badge { background: #e9ecef; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; }
+
+@media (max-width: 600px) {
+    .controls { flex-direction: column; }
+    .search-form { display: flex; flex-direction: column; gap: 10px; }
+}
